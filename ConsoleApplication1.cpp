@@ -383,7 +383,7 @@ void SystemInterface::runMenu() {
             }
             case 5: {
 				for (int i = 0; i < so_bai_hien_tai; ++i) {
-                    if (co[i]) {
+                    if (co[i] && bai_xes[i] != nullptr) {
                         bai_xes[i]->hien_thi();
                     }
 				}
@@ -393,7 +393,7 @@ void SystemInterface::runMenu() {
                 int ma;
                 cout << "Ma bai: "; cin >> ma;
 				for (int i = 0; i < suc_chua_bai; ++i) {
-					if (co[i] && bai_xes[i]->lay_ma() == ma) {
+					if (co[i] && bai_xes[i] != nullptr && bai_xes[i]->lay_ma() == ma) {
 						bai_xes[i]->hien_thi();
 						break;
 					}
@@ -406,7 +406,7 @@ void SystemInterface::runMenu() {
                 cout << "Loai xe: "; cin >> loai;
                 int dem; double tong;
 				for (int i = 0; i < suc_chua_bai; ++i) {
-					if (co[i] && bai_xes[i]->co_loai(loai, dem, tong)) {
+					if (co[i] && bai_xes[i] != nullptr && bai_xes[i]->co_loai(loai, dem, tong)) {
 						bai_xes[i]->hien_thi();
 					}
 				}
